@@ -5,3 +5,6 @@ torchvision
 Pillow
 numpy
 python-multipart
+huggingface_hub
+safetensors
+opencv-python-headless
