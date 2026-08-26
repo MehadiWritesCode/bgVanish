@@ -6,9 +6,19 @@ from huggingface_hub import hf_hub_download
 from transformers import AutoModelForImageSegmentation
 from PIL import Image
 import torchvision.transforms as T
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://720x720pixel.vercel.app/",
+        "http://localhost:3000",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 # 1. Automatically download model checkpoints from Hugging Face repository
 repo_id = "MehediHasan3262/bgvanish-model"
 
