@@ -1,4 +1,6 @@
 checkpoints/
-*.pth
 .env
+.env.local
 __pycache__/
+*.pth
+.cache/
