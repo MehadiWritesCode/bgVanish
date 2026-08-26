@@ -9,3 +9,6 @@ huggingface_hub
 safetensors
 opencv-python-headless
 transformers
+einops
+kornia
+timm
