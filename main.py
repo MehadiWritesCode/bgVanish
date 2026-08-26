@@ -32,8 +32,8 @@ except Exception as e:
     print(f"⚠️ Could not download checkpoint automatically: {e}")
 
 # Ensure directories exist for temporary input/output images
-os.makedirs("/kaggle/working/inputs", exist_ok=True)
-os.makedirs("/kaggle/working/outputs", exist_ok=True)
+os.makedirs("inputs", exist_ok=True)
+os.makedirs("outputs", exist_ok=True)
 
 # Setup device and load the BiRefNet model
 device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -73,8 +73,8 @@ def home():
 @app.post("/remove-bg/")
 async def remove_background(file: UploadFile = File(...)):
     # 2. Process the uploaded image from the user
-    input_image_path = f"/kaggle/working/inputs/{file.filename}"
-    output_image_path = f"/kaggle/working/outputs/output_{file.filename}"
+    input_image_path = f"inputs/{file.filename}"
+    output_image_path = f"outputs/output_{file.filename}"
 
     with open(input_image_path, "wb") as buffer:
         buffer.write(await file.read())
