@@ -12,3 +12,4 @@ transformers
 einops
 kornia
 timm
+pywebview

@@ -1,11 +1,22 @@
+<<<<<<< HEAD
 # bgRemove-Model
 
 AI-powered background removal API. BgVanish takes an image, segments the foreground with a fine-tuned **BiRefNet** model, and returns a transparent PNG cutout. It is built with **PyTorch** and served through **FastAPI**, with the model weights hosted on the **Hugging Face Hub**.
+=======
+# BgVanish
+
+AI-powered background removal. Upload an image, get back a transparent PNG.
+
+BgVanish is a small [FastAPI](https://fastapi.tiangolo.com/) service built on
+[BiRefNet](https://github.com/ZhengPeng7/BiRefNet) with a custom fine-tuned checkpoint.
+It ships with a browser UI, a REST API, and a desktop launcher with one-click start scripts.
+>>>>>>> bdd4b3c (feat: add pywebview , license , z_docs , run.bat)
 
 ---
 
 ## Features
 
+<<<<<<< HEAD
 - Removes the background from any image and returns a transparent PNG
 - Fine-tuned BiRefNet checkpoint, downloaded automatically from Hugging Face
 - Falls back to the base pretrained BiRefNet weights if the fine-tuned checkpoint is not available
@@ -105,10 +116,78 @@ Removes the background from an uploaded image.
 - Field: `file` (the image to process)
 
 **Example**
+=======
+- High-quality background removal using a fine-tuned BiRefNet model
+- Transparent PNG output at the **original image resolution**
+- Built-in web UI with drag and drop, before/after preview and download
+- REST API (`POST /remove-bg/`) with interactive Swagger docs at `/docs`
+- Automatic checkpoint download from Hugging Face on first run
+- GPU (CUDA) support with automatic CPU fallback
+- Desktop mode (`launcher.py`) with one-click start scripts for Windows
+
+## Preview
+
+### Dashboard
+
+![BgVanish dashboard](assets/images/dashboard.png)
+
+### Results
+
+![Result 1](assets/images/1st.png)
+
+![Result 2](assets/images/2nd.png)
+
+![Result 3](assets/images/3rd.png)
+
+```bash
+# 1. Clone / copy the project, then install dependencies
+pip install -r requirements.txt
+
+# 2. Start the server
+uvicorn main:app --port 8000
+
+# 3. Open the UI
+#    http://localhost:8000
+```
+
+On Windows you can simply double-click **`start.bat`**.
+
+> The first start downloads the base BiRefNet model and the fine-tuned checkpoint,
+> so it can take a few minutes. Later starts use the local cache.
+
+## Project structure
+
+```
+bgvanish/
+├── main.py            # FastAPI app, model loading, inference, API routes
+├── launcher.py        # Desktop launcher (server + native window)
+├── requirements.txt   # Python dependencies
+├── start.bat          # One-click start for Windows (console visible)
+├── start_hidden.bat   # One-click start for Windows (console hidden)
+├── static/
+│   └── index.html     # Web UI (single file, no build step)
+└── docs/
+    ├── SETUP.md           # Installation and running
+    ├── API.md             # REST API reference
+    ├── ARCHITECTURE.md    # How it works internally
+    ├── DEPLOYMENT.md      # Hosting the backend online
+    └── TROUBLESHOOTING.md # Common errors and fixes
+```
+
+## Usage
+
+### Web UI
+
+Open `http://localhost:8000`, drop an image, click **Remove background**, then download
+the PNG.
+
+### API
+>>>>>>> bdd4b3c (feat: add pywebview , license , z_docs , run.bat)
 
 ```bash
 curl -X POST "http://localhost:8000/remove-bg/" \
   -F "file=@photo.jpg" \
+<<<<<<< HEAD
   --output bg_removed.png
 ```
 
@@ -158,3 +237,68 @@ CSE Student & Full Stack Developer, Dhaka, Bangladesh
 ## Copyright
 
 Copyright © 2026 Mehadi Hasan. All rights reserved.
+=======
+  --output result.png
+```
+
+Full reference: [docs/API.md](docs/API.md)
+
+### Desktop app
+
+```bash
+python launcher.py
+```
+
+On Windows, double-click `start.bat` (or `start_hidden.bat` to hide the console).
+
+## Requirements
+
+| Item    | Recommended                                    |
+| ------- | ---------------------------------------------- |
+| Python  | 3.10 or 3.11                                   |
+| OS      | Windows 10/11, Linux, macOS                    |
+| RAM     | 8 GB or more                                   |
+| GPU     | NVIDIA GPU with CUDA (optional, much faster)   |
+| Disk    | About 3 GB for model files and PyTorch         |
+| Network | Required on first run (Hugging Face downloads) |
+
+## Configuration
+
+| Setting              | Where                                      | Default                          |
+| -------------------- | ------------------------------------------ | -------------------------------- |
+| Port                 | `uvicorn --port` / `PORT` in `launcher.py` | `8000`                           |
+| Hugging Face repo    | `REPO_ID` in `main.py`                     | `MehediHasan3262/bgvanish-model` |
+| Checkpoint file      | `CKPT_NAME` in `main.py`                   | `birefnet_best.pth`              |
+| Checkpoint folder    | `CKPT_DIR` in `main.py`                    | `~/.bgvanish/checkpoints`        |
+| Input resolution     | `IMG_SIZE` in `main.py`                    | `1024`                           |
+| Allowed CORS origins | `allow_origins` in `main.py`               | Vercel site + localhost          |
+
+## Performance
+
+| Hardware          | Typical time per image            |
+| ----------------- | --------------------------------- |
+| NVIDIA GPU (CUDA) | under 1 second                    |
+| Modern CPU        | several seconds up to 30+ seconds |
+
+Inference always runs at 1024x1024 internally, so the input size mostly affects
+upload time and the final mask resize.
+
+## Documentation
+
+- [Setup guide](docs/SETUP.md)
+- [API reference](docs/API.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Deployment](docs/DEPLOYMENT.md)
+- [Troubleshooting](docs/TROUBLESHOOTING.md)
+
+## Credits
+
+- [BiRefNet](https://github.com/ZhengPeng7/BiRefNet) by Zheng Peng et al. (base model and architecture)
+- Fine-tuned weights: `MehediHasan3262/bgvanish-model` on Hugging Face
+- [FastAPI](https://fastapi.tiangolo.com/), [PyTorch](https://pytorch.org/), [pywebview](https://pywebview.flowrl.com/)
+
+## License
+
+Add your license here. Check the license terms of the BiRefNet base model before
+using BgVanish commercially.
+>>>>>>> bdd4b3c (feat: add pywebview , license , z_docs , run.bat)

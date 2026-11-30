@@ -4,3 +4,7 @@ checkpoints/
 __pycache__/
 *.pth
 .cache/
+venv/
+.venv/
+__pycache__/
+*.pyc
