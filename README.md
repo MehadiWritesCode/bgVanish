@@ -28,7 +28,7 @@ It ships with a browser UI, a REST API, and a desktop launcher with one-click st
 
 ![Result 1](assets/images/1st.png)
 
-![Result 2]assets/(images/2nd.png)
+![Result 2](assets/images/2nd.png)
 
 ![Result 3](assets/images/3rd.png)
 
